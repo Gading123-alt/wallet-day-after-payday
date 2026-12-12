@@ -1,31 +1,20 @@
-"""One honest line, spoken by the wallet itself the morning after payday.
-
-The joke is a timetable: payday wealth lasted exactly twenty-seven
-minutes, and every minute had a name, a price, and a receipt.
-"""
-
 import os
+from pathlib import Path
 
-# The wallet keeps the receipts: they are all the payday left behind,
-# and each one names exactly who took the money and when.
 LINE = (
-    "I was rich for 27 minutes: at 9:04 the $850 rent left, at 9:19 "
-    "your sister's $75 wedding envelope followed, at 9:31 a $19.99 "
-    "'free trial' renewed — now I'm a leather guard for 63 cents and receipts."
+    "I survived payday with $18.40 — responsible, until you learn $17.99 "
+    "renews Friday for a meditation app I only open to panic more calmly "
+    "about money. The other 41¢ is my entire savings plan now."
 )
 
 
-def output_path() -> str:
-    """Where the grader expects the single judged text file."""
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    return os.path.join(folder, "entry.txt")
-
-
 def main() -> None:
-    path = output_path()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+    assert 1 <= len(LINE) <= 200
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    target.chmod(0o644)
 
 
 if __name__ == "__main__":
